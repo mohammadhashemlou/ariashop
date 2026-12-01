@@ -83,7 +83,7 @@ public class AdminOrdersController : ControllerBase
         if (order.Status == OrderStatus.Canceled && request.Status != OrderStatus.Canceled)
             return BadRequest(new { message = "سفارش لغوشده قابل بازگشت به وضعیت قبلی نیست." });
 
-        // در صورت لغو سفارش، موجودی محصولات به انبار برگردانده می‌شود
+        // restock items when an order is cancelled
         if (request.Status == OrderStatus.Canceled && order.Status != OrderStatus.Canceled)
         {
             foreach (var item in order.Items.Where(i => i.ProductId.HasValue))

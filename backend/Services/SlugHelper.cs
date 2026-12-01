@@ -5,7 +5,7 @@ namespace Shop.Api.Services;
 
 public static class SlugHelper
 {
-    // اسلاگ فقط از حروف لاتین ساخته می‌شود؛ اگر نام فارسی بود یک شناسه‌ی کوتاه جایگزین می‌شود
+    // slugs are latin-only; persian names fall back to a short generated id
     public static string Create(string? input, string fallbackPrefix = "item")
     {
         if (string.IsNullOrWhiteSpace(input))
