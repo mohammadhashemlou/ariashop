@@ -1,0 +1,29 @@
+# ---------- Node / Nuxt ----------
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# ---------- .NET ----------
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# ---------- فایل‌های آپلودی ----------
+backend/wwwroot/uploads/*
+!backend/wwwroot/uploads/.gitkeep
+
+# ---------- ابزارها ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
