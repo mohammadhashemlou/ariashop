@@ -10,7 +10,6 @@ using Shop.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------- سرویس‌ها ----------
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
@@ -84,7 +83,6 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
-// ---------- پایپ‌لاین ----------
 app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
@@ -101,7 +99,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
-// ---------- دیتابیس و داده‌ی اولیه ----------
 using (var scope = app.Services.CreateScope())
 {
     var initializer = scope.ServiceProvider.GetRequiredService<DbInitializer>();

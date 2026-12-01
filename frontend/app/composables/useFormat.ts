@@ -1,11 +1,11 @@
 import type { OrderStatus } from '~/types'
 
 const statusMeta: Record<OrderStatus, { label: string; class: string; dot: string }> = {
-  Pending: { label: 'در انتظار پرداخت', class: 'bg-amber-50 text-amber-700 ring-1 ring-amber-200', dot: 'bg-amber-500' },
-  Paid: { label: 'پرداخت شده', class: 'bg-brand-50 text-brand-700 ring-1 ring-brand-200', dot: 'bg-brand-500' },
-  Shipped: { label: 'ارسال شده', class: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200', dot: 'bg-sky-500' },
-  Delivered: { label: 'تحویل شده', class: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200', dot: 'bg-emerald-500' },
-  Canceled: { label: 'لغو شده', class: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200', dot: 'bg-rose-500' }
+  Pending: { label: 'در انتظار پرداخت', class: 'bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/20', dot: 'bg-amber-500' },
+  Paid: { label: 'پرداخت شده', class: 'bg-brand-500/10 text-brand-700 ring-1 ring-brand-500/20', dot: 'bg-brand-500' },
+  Shipped: { label: 'ارسال شده', class: 'bg-sky-500/10 text-sky-600 ring-1 ring-sky-500/20', dot: 'bg-sky-500' },
+  Delivered: { label: 'تحویل شده', class: 'bg-emerald-500/10 text-emerald-600 ring-1 ring-emerald-500/20', dot: 'bg-emerald-500' },
+  Canceled: { label: 'لغو شده', class: 'bg-rose-500/10 text-rose-600 ring-1 ring-rose-500/20', dot: 'bg-rose-500' }
 }
 
 export const useFormat = () => {

@@ -5,10 +5,7 @@ namespace Shop.Api.Services;
 
 public static class SlugHelper
 {
-    /// <summary>
-    /// ساخت اسلاگ تمیز برای URL. اگر نام فارسی باشد و حرف لاتین نداشته باشد،
-    /// یک اسلاگ تصادفی کوتاه تولید می‌شود تا آدرس صفحه خوانا و امن بماند.
-    /// </summary>
+    // اسلاگ فقط از حروف لاتین ساخته می‌شود؛ اگر نام فارسی بود یک شناسه‌ی کوتاه جایگزین می‌شود
     public static string Create(string? input, string fallbackPrefix = "item")
     {
         if (string.IsNullOrWhiteSpace(input))

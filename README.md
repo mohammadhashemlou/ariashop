@@ -1,167 +1,134 @@
-# آریاشاپ — فروشگاه اینترنتی (نمونه‌کار)
+# آریاشاپ
 
-یک فروشگاه آنلاین کامل و مینیمال با **Nuxt 4 + Tailwind CSS 4** در فرانت‌اند و **ASP.NET Core 8 Web API + Entity Framework Core (SQL Server)** در بک‌اند.
+فروشگاه اینترنتی کالای دیجیتال، با فرانت‌اند Nuxt 4 و بک‌اند ASP.NET Core 8.
 
-هدف این پروژه، نمایش یک ساختار تمیز و واقعی از یک فروشگاه است: کاتالوگ محصولات، سبد خرید، ثبت سفارش، احراز هویت با JWT و یک پنل مدیریت کامل.
+## تصاویر
 
----
-
-## پیش‌نمایش
-
-| صفحه‌ی اصلی | لیست محصولات |
+| صفحه‌ی اصلی | حالت تاریک |
 | --- | --- |
-| ![صفحه اصلی](docs/screenshots/01-home.jpg) | ![لیست محصولات](docs/screenshots/02-products.jpg) |
+| ![صفحه اصلی](docs/screenshots/01-home.jpg) | ![حالت تاریک](docs/screenshots/10-home-dark.jpg) |
 
-| صفحه‌ی محصول | سبد خرید |
+| لیست محصولات | صفحه‌ی محصول |
 | --- | --- |
-| ![صفحه محصول](docs/screenshots/03-product-detail.jpg) | ![سبد خرید](docs/screenshots/04-cart.jpg) |
+| ![لیست محصولات](docs/screenshots/02-products.jpg) | ![صفحه محصول](docs/screenshots/03-product-detail.jpg) |
 
-| داشبورد مدیریت | مدیریت محصولات |
+| سبد خرید | داشبورد مدیریت |
 | --- | --- |
-| ![داشبورد](docs/screenshots/06-admin-dashboard.jpg) | ![مدیریت محصولات](docs/screenshots/07-admin-products.jpg) |
+| ![سبد خرید](docs/screenshots/04-cart.jpg) | ![داشبورد](docs/screenshots/06-admin-dashboard.jpg) |
 
-| مدیریت سفارش‌ها | نسخه‌ی موبایل |
+| مدیریت محصولات | مدیریت سفارش‌ها |
 | --- | --- |
-| ![سفارش‌ها](docs/screenshots/08-admin-orders.jpg) | ![موبایل](docs/screenshots/09-mobile-home.jpg) |
+| ![مدیریت محصولات](docs/screenshots/07-admin-products.jpg) | ![سفارش‌ها](docs/screenshots/08-admin-orders.jpg) |
 
----
-
-## پیش‌نمایش امکانات
-
-### فروشگاه
-- صفحه‌ی اصلی با هیرو، دسته‌بندی‌ها، محصولات ویژه و جدیدترین‌ها
-- لیست محصولات با جستجو، فیلتر دسته‌بندی، محدوده قیمت، «فقط موجود» و مرتب‌سازی
-- صفحه‌ی محصول با تصویر، مشخصات، تعداد و محصولات مشابه
-- سبد خرید هوشمند: مهمان (localStorage) و کاربر وارد‌شده (سرور) با ادغام خودکار پس از ورود
-- تسویه‌حساب با اعتبارسنجی فرم و ثبت سفارش
-- صفحه‌ی سفارش و تاریخچه‌ی سفارش‌های کاربر
-
-### پنل مدیریت
-- داشبورد با آمار درآمد، سفارش‌ها، نمودار فروش ۷ روز گذشته و پرفروش‌ترین‌ها
-- CRUD محصولات همراه با آپلود تصویر در `wwwroot/uploads`
-- CRUD دسته‌بندی‌ها
-- مدیریت سفارش‌ها و تغییر وضعیت (بازگشت موجودی در صورت لغو)
-
-### فنی
-- احراز هویت JWT با دو نقش `Admin` و `Customer` و هش رمز با BCrypt
-- لایه‌بندی تمیز: Models / DTOs / Services / Controllers
-- مستندسازی API با Swagger
-- مهاجرت‌های EF Core و داده‌ی اولیه‌ی فارسی (دسته‌بندی، ۱۵ محصول و ۵ سفارش نمونه)
-- رابط کاربری فارسی، راست‌به‌چپ، فونت وزیرمتن و کاملاً واکنش‌گرا
-
----
-
-## تکنولوژی‌ها
-
-| لایه | تکنولوژی |
+| داشبورد در حالت تاریک | نسخه‌ی موبایل |
 | --- | --- |
-| فرانت‌اند | Nuxt 4.7، Vue 3.5، Pinia، Tailwind CSS 4 |
+| ![داشبورد تاریک](docs/screenshots/12-admin-dashboard-dark.jpg) | ![موبایل](docs/screenshots/09-mobile-home.jpg) |
+
+## امکانات
+
+**فروشگاه**
+
+- صفحه‌ی اصلی، لیست محصولات با جستجو و فیلتر (دسته‌بندی، محدوده قیمت، موجودی، مرتب‌سازی) و صفحه‌ی محصول
+- سبد خرید برای کاربر مهمان (مرورگر) و کاربر وارد‌شده (سرور) که بعد از ورود با هم ادغام می‌شوند
+- ثبت سفارش، صفحه‌ی سفارش و تاریخچه‌ی سفارش‌ها
+- حالت روشن و تاریک با ذخیره‌ی انتخاب کاربر
+
+**پنل مدیریت**
+
+- داشبورد: درآمد، تعداد سفارش، نمودار فروش هفته و پرفروش‌ترین کالاها
+- افزودن، ویرایش و حذف محصول با آپلود تصویر
+- مدیریت دسته‌بندی‌ها
+- تغییر وضعیت سفارش‌ها (با لغو سفارش، موجودی به انبار برمی‌گردد)
+
+## تکنولوژی
+
+| | |
+| --- | --- |
+| فرانت‌اند | Nuxt 4، Vue 3، Pinia، Tailwind CSS 4 |
 | بک‌اند | ASP.NET Core 8، EF Core 8، JWT، BCrypt، Swagger |
-| دیتابیس | SQL Server 2022 |
+| دیتابیس | SQL Server |
 
----
-
-## ساختار پروژه
+## ساختار
 
 ```
-7_shop/
-├─ frontend/                 # Nuxt 4
-│  └─ app/
-│     ├─ assets/css/         # تم و کامپوننت‌های Tailwind
-│     ├─ components/         # کامپوننت‌های مشترک و پنل
-│     ├─ composables/        # useAuth, useApi, useCart, useFormat, ...
-│     ├─ layouts/            # default و admin
-│     ├─ middleware/         # auth و admin
-│     ├─ pages/              # فروشگاه + /admin
-│     ├─ stores/             # سبد خرید (Pinia)
-│     └─ types/              # تایپ‌های مشترک API
-├─ backend/                  # ASP.NET Core Web API
-│  ├─ Controllers/           # Auth, Products, Categories, Cart, Orders, Admin/*
-│  ├─ Data/                  # AppDbContext + DbInitializer (Seed)
-│  ├─ Dtos/                  # قراردادهای ورودی/خروجی
-│  ├─ Middleware/            # مدیریت خطای سراسری
-│  ├─ Migrations/            # مهاجرت‌های EF Core
-│  ├─ Models/                # موجودیت‌ها
-│  ├─ Services/              # TokenService, SlugHelper, DtoMapper
-│  └─ wwwroot/uploads/       # تصاویر آپلودی محصولات
-└─ global.json               # قفل نسخه‌ی .NET SDK 8
-```
+frontend/
+  app/
+    assets/css/      استایل‌ها و متغیرهای رنگ (تم روشن/تاریک)
+    components/      کامپوننت‌های مشترک و پنل مدیریت
+    composables/     useAuth، useApi، useTheme، useFormat، useToast
+    layouts/         default و admin
+    middleware/      auth و admin
+    pages/           صفحات فروشگاه و /admin
+    stores/          سبد خرید
+    types/           تایپ‌های API
 
----
+backend/
+  Controllers/       Auth، Products، Categories، Cart، Orders، Admin
+  Data/              DbContext و داده‌ی اولیه
+  Dtos/              ورودی و خروجی API
+  Middleware/        مدیریت خطا
+  Migrations/        مهاجرت‌های EF Core
+  Models/            موجودیت‌ها
+  Services/          TokenService، SlugHelper، DtoMapper
+  wwwroot/uploads/   تصاویر محصولات
+```
 
 ## اجرا
 
-### پیش‌نیازها
-- .NET SDK 8
-- Node.js 20 یا بالاتر
-- SQL Server (لوکال یا Docker)
+پیش‌نیاز: .NET SDK 8، Node.js 20+، SQL Server
 
-### ۱) بک‌اند
+**بک‌اند**
 
 ```bash
 cd backend
 dotnet restore
-dotnet ef database update      # ساخت دیتابیس
+dotnet ef database update
 dotnet run
 ```
 
-- API روی `http://localhost:5080` بالا می‌آید (اگر پورت دیگری می‌خواهید: `dotnet run --urls http://localhost:5080`).
-- Swagger: `http://localhost:5080/swagger`
-- رشته‌ی اتصال در `backend/appsettings.json` قابل تغییر است:
-  `Server=localhost;Database=AriaShopDb;Trusted_Connection=True;TrustServerCertificate=True`
+API روی `http://localhost:5080` و مستندات Swagger روی `/swagger` بالا می‌آید. رشته‌ی اتصال در `backend/appsettings.json` قرار دارد.
 
-### ۲) فرانت‌اند
+**فرانت‌اند**
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env      # آدرس API را تنظیم کنید
+cp .env.example .env
 npm run dev
 ```
 
 سایت روی `http://localhost:3000` اجرا می‌شود.
 
-### حساب‌های نمایشی
+## حساب مدیر
 
-| نقش | ایمیل | رمز |
-| --- | --- | --- |
-| مدیر | `admin@ariashop.ir` | `Admin@123` |
-| مشتری | `user@ariashop.ir` | `User@123` |
+```
+ایمیل: admin@ariashop.ir
+رمز:   Admin@123
+```
 
----
+بعد از ورود، از منوی کاربر وارد «پنل مدیریت» شوید.
 
-## خلاصه‌ی API
+## API
 
 | متد | مسیر | توضیح |
 | --- | --- | --- |
 | POST | `/api/auth/register` | ثبت‌نام |
-| POST | `/api/auth/login` | ورود و دریافت توکن |
-| GET | `/api/auth/me` | اطلاعات کاربر جاری |
-| GET | `/api/products` | لیست محصولات (صفحه‌بندی، جستجو، فیلتر، مرتب‌سازی) |
+| POST | `/api/auth/login` | ورود |
+| GET | `/api/auth/me` | کاربر جاری |
+| GET | `/api/products` | لیست محصولات (صفحه‌بندی، جستجو، فیلتر) |
 | GET | `/api/products/featured` | محصولات ویژه |
 | GET | `/api/products/{id-or-slug}` | جزئیات محصول |
-| GET | `/api/categories` | دسته‌بندی‌های فعال |
-| GET/POST/PUT/DELETE | `/api/cart` | مدیریت سبد خرید کاربر |
-| POST | `/api/cart/merge` | ادغام سبد مهمان پس از ورود |
-| POST | `/api/orders` | ثبت سفارش از سبد |
-| GET | `/api/orders` | سفارش‌های من |
-| GET/POST/PUT/DELETE | `/api/admin/products` | مدیریت محصولات (نقش مدیر) |
+| GET | `/api/categories` | دسته‌بندی‌ها |
+| GET/POST/PUT/DELETE | `/api/cart` | سبد خرید |
+| POST | `/api/cart/merge` | ادغام سبد مهمان |
+| POST | `/api/orders` | ثبت سفارش |
+| GET | `/api/orders` | سفارش‌های کاربر |
+| GET/POST/PUT/DELETE | `/api/admin/products` | مدیریت محصولات |
 | GET/POST/PUT/DELETE | `/api/admin/categories` | مدیریت دسته‌بندی‌ها |
-| GET/PUT | `/api/admin/orders` | مدیریت سفارش‌ها و وضعیت |
+| GET/PUT | `/api/admin/orders` | مدیریت سفارش‌ها |
 | GET | `/api/admin/stats` | آمار داشبورد |
-| POST | `/api/admin/upload` | آپلود تصویر محصول |
+| POST | `/api/admin/upload` | آپلود تصویر |
 
 ---
 
-## تصمیم‌های فنی
-
-- **سبد خرید دو حالته:** برای کاربر مهمان در `localStorage` و برای کاربر وارد‌شده در دیتابیس نگه‌داری می‌شود؛ پس از ورود، سبد مهمان به‌صورت خودکار با سبد سرور ادغام می‌شود.
-- **توکن در کوکی:** توکن JWT در کوکی (`aria_token`) ذخیره می‌شود تا رندر سمت سرور و محافظت از مسیرها بدون پرش تصویر انجام شود.
-- **قیمت‌ها در بک‌اند محاسبه می‌شوند:** هنگام ثبت سفارش، قیمت و موجودی از دیتابیس خوانده و اعتبارسنجی می‌شود؛ بنابراین دستکاری سبد در مرورگر تأثیری ندارد.
-- **حذف نرم موجودی:** با لغو سفارش، موجودی محصولات به انبار برگردانده می‌شود.
-
-## محدودیت‌ها (نسخه‌ی نمونه‌کار)
-
-- درگاه پرداخت واقعی متصل نیست؛ سفارش با وضعیت «در انتظار پرداخت» ثبت می‌شود.
-- بازیابی رمز عبور، ارسال ایمیل و پیامک وجود ندارد.
-- تصاویر محصولات نمونه آپلود نشده‌اند؛ کارت‌ها با پلیس‌هولدر طراحی‌شده نمایش داده می‌شوند و از پنل مدیریت می‌توانید تصویر واقعی آپلود کنید.
+توسعه داده شده توسط [m.g.hashemlou@gmail.com](mailto:m.g.hashemlou@gmail.com)

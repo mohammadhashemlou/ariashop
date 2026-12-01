@@ -92,7 +92,7 @@ const submit = () => {
   <form class="grid gap-4 lg:grid-cols-[1fr_340px]" @submit.prevent="submit">
     <div class="space-y-4">
       <div class="card p-5">
-        <h2 class="text-sm font-bold text-ink-900">اطلاعات اصلی</h2>
+        <h2 class="text-sm font-bold text-content">اطلاعات اصلی</h2>
 
         <div class="mt-4 space-y-4">
           <div>
@@ -103,7 +103,7 @@ const submit = () => {
           <div>
             <label class="label" for="slug">اسلاگ (آدرس صفحه)</label>
             <input id="slug" v-model="form.slug" class="input" dir="ltr" placeholder="sony-wh1000xm5" />
-            <p class="mt-1 text-[11px] text-ink-400">
+            <p class="mt-1 text-[11px] text-subtle">
               خالی بگذارید تا به‌صورت خودکار ساخته شود. برای آدرس تمیزتر، معادل انگلیسی وارد کنید.
             </p>
           </div>
@@ -121,7 +121,7 @@ const submit = () => {
       </div>
 
       <div class="card p-5">
-        <h2 class="text-sm font-bold text-ink-900">قیمت و موجودی</h2>
+        <h2 class="text-sm font-bold text-content">قیمت و موجودی</h2>
 
         <div class="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
@@ -144,9 +144,9 @@ const submit = () => {
 
     <div class="space-y-4">
       <div class="card p-5">
-        <h2 class="text-sm font-bold text-ink-900">تصویر محصول</h2>
+        <h2 class="text-sm font-bold text-content">تصویر محصول</h2>
 
-        <div class="mt-4 overflow-hidden rounded-xl border border-ink-200">
+        <div class="mt-4 overflow-hidden rounded-xl border border-line">
           <div class="aspect-square">
             <ProductImage :image-url="form.imageUrl" :name="form.name || 'تصویر محصول'" :category-slug="selectedCategorySlug" />
           </div>
@@ -168,7 +168,7 @@ const submit = () => {
       </div>
 
       <div class="card p-5">
-        <h2 class="text-sm font-bold text-ink-900">دسته‌بندی و وضعیت</h2>
+        <h2 class="text-sm font-bold text-content">دسته‌بندی و وضعیت</h2>
 
         <div class="mt-4 space-y-4">
           <div>
@@ -181,13 +181,13 @@ const submit = () => {
             </select>
           </div>
 
-          <label class="flex cursor-pointer items-center justify-between rounded-xl bg-ink-50 px-3 py-2.5">
-            <span class="text-xs font-semibold text-ink-700">نمایش در فروشگاه</span>
+          <label class="flex cursor-pointer items-center justify-between rounded-xl bg-muted px-3 py-2.5">
+            <span class="text-xs font-semibold text-soft">نمایش در فروشگاه</span>
             <input v-model="form.isActive" type="checkbox" class="h-4 w-4 accent-brand-600" />
           </label>
 
-          <label class="flex cursor-pointer items-center justify-between rounded-xl bg-ink-50 px-3 py-2.5">
-            <span class="text-xs font-semibold text-ink-700">محصول ویژه</span>
+          <label class="flex cursor-pointer items-center justify-between rounded-xl bg-muted px-3 py-2.5">
+            <span class="text-xs font-semibold text-soft">محصول ویژه</span>
             <input v-model="form.isFeatured" type="checkbox" class="h-4 w-4 accent-brand-600" />
           </label>
         </div>

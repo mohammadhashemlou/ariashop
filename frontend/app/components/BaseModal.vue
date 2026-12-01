@@ -29,18 +29,18 @@ onBeforeUnmount(() => {
       leave-to-class="opacity-0"
     >
       <div v-if="open" class="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-4">
-        <div class="absolute inset-0 bg-ink-900/40 backdrop-blur-sm" @click="emit('close')" />
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="emit('close')" />
 
         <div
-          class="relative z-10 w-full rounded-t-3xl bg-white p-6 shadow-card sm:rounded-2xl"
+          class="relative z-10 w-full rounded-t-3xl bg-surface p-6 shadow-card sm:rounded-2xl"
           :class="widthClass"
         >
           <div class="mb-5 flex items-start justify-between gap-4">
             <div>
-              <h3 v-if="title" class="text-base font-bold text-ink-900">{{ title }}</h3>
+              <h3 v-if="title" class="text-base font-bold text-content">{{ title }}</h3>
               <slot name="subtitle" />
             </div>
-            <button type="button" class="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700" @click="emit('close')">
+            <button type="button" class="rounded-lg p-1.5 text-subtle transition hover:bg-muted hover:text-soft" @click="emit('close')">
               <AppIcon name="close" :size="18" />
             </button>
           </div>

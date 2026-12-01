@@ -96,8 +96,8 @@ useHead({ title: 'دسته‌بندی‌ها | پنل مدیریت' })
   <div>
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-xl font-black text-ink-900">دسته‌بندی‌ها</h1>
-        <p class="mt-1 text-xs text-ink-500">{{ number(list.length) }} دسته‌بندی</p>
+        <h1 class="text-xl font-black text-content">دسته‌بندی‌ها</h1>
+        <p class="mt-1 text-xs text-dim">{{ number(list.length) }} دسته‌بندی</p>
       </div>
 
       <button type="button" class="btn btn-primary btn-sm" @click="openCreate">
@@ -125,12 +125,12 @@ useHead({ title: 'دسته‌بندی‌ها | پنل مدیریت' })
           </thead>
           <tbody>
             <tr v-for="category in list" :key="category.id">
-              <td class="font-bold text-ink-900">{{ category.name }}</td>
-              <td class="text-xs text-ink-400" dir="ltr">{{ category.slug }}</td>
+              <td class="font-bold text-content">{{ category.name }}</td>
+              <td class="text-xs text-subtle" dir="ltr">{{ category.slug }}</td>
               <td class="text-xs">{{ number(category.productCount) }}</td>
               <td class="text-xs">{{ number(category.displayOrder) }}</td>
               <td>
-                <span class="badge" :class="category.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-ink-100 text-ink-500'">
+                <span class="badge" :class="category.isActive ? 'bg-emerald-500/10 text-emerald-600' : 'bg-muted text-dim'">
                   {{ category.isActive ? 'فعال' : 'غیرفعال' }}
                 </span>
               </td>
@@ -138,7 +138,7 @@ useHead({ title: 'دسته‌بندی‌ها | پنل مدیریت' })
                 <div class="flex items-center justify-end gap-1">
                   <button
                     type="button"
-                    class="rounded-lg p-2 text-ink-500 transition hover:bg-brand-50 hover:text-brand-700"
+                    class="rounded-lg p-2 text-dim transition hover:bg-brand-500/10 hover:text-brand-700"
                     aria-label="ویرایش"
                     @click="openEdit(category)"
                   >
@@ -146,7 +146,7 @@ useHead({ title: 'دسته‌بندی‌ها | پنل مدیریت' })
                   </button>
                   <button
                     type="button"
-                    class="rounded-lg p-2 text-ink-500 transition hover:bg-rose-50 hover:text-rose-600"
+                    class="rounded-lg p-2 text-dim transition hover:bg-rose-500/10 hover:text-rose-600"
                     aria-label="حذف"
                     @click="deleteTarget = category"
                   >
@@ -183,8 +183,8 @@ useHead({ title: 'دسته‌بندی‌ها | پنل مدیریت' })
             <input id="catOrder" v-model.number="form.displayOrder" type="number" min="0" class="input" />
           </div>
 
-          <label class="flex cursor-pointer items-end justify-between rounded-xl bg-ink-50 px-3 py-2.5">
-            <span class="text-xs font-semibold text-ink-700">فعال</span>
+          <label class="flex cursor-pointer items-end justify-between rounded-xl bg-muted px-3 py-2.5">
+            <span class="text-xs font-semibold text-soft">فعال</span>
             <input v-model="form.isActive" type="checkbox" class="h-4 w-4 accent-brand-600" />
           </label>
         </div>
@@ -200,7 +200,7 @@ useHead({ title: 'دسته‌بندی‌ها | پنل مدیریت' })
     </BaseModal>
 
     <BaseModal :open="Boolean(deleteTarget)" title="حذف دسته‌بندی" size="sm" @close="deleteTarget = null">
-      <p class="text-sm leading-6 text-ink-600">
+      <p class="text-sm leading-6 text-dim">
         آیا از حذف «{{ deleteTarget?.name }}» مطمئن هستید؟ دسته‌بندی‌های دارای محصول قابل حذف نیستند.
       </p>
 

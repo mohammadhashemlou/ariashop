@@ -30,8 +30,8 @@ useHead({ title: 'سبد خرید | آریاشاپ' })
 
 <template>
   <div class="container-page py-8">
-    <h1 class="text-2xl font-black text-ink-900">سبد خرید</h1>
-    <p class="mt-1 text-sm text-ink-500">محصولات انتخابی خود را بررسی و سپس ثبت سفارش کنید.</p>
+    <h1 class="text-2xl font-black text-content">سبد خرید</h1>
+    <p class="mt-1 text-sm text-dim">محصولات انتخابی خود را بررسی و سپس ثبت سفارش کنید.</p>
 
     <ClientOnly>
       <div v-if="!cart.ready" class="mt-8 grid gap-4 lg:grid-cols-[1fr_340px]">
@@ -72,14 +72,14 @@ useHead({ title: 'سبد خرید | آریاشاپ' })
                 <div class="flex items-start justify-between gap-3">
                   <NuxtLink
                     :to="`/products/${line.slug}`"
-                    class="line-clamp-2 text-sm font-bold leading-6 text-ink-900 transition hover:text-brand-700"
+                    class="line-clamp-2 text-sm font-bold leading-6 text-content transition hover:text-brand-700"
                   >
                     {{ line.name }}
                   </NuxtLink>
 
                   <button
                     type="button"
-                    class="shrink-0 rounded-lg p-1.5 text-ink-400 transition hover:bg-rose-50 hover:text-rose-600"
+                    class="shrink-0 rounded-lg p-1.5 text-subtle transition hover:bg-rose-500/10 hover:text-rose-600"
                     aria-label="حذف از سبد"
                     @click="removeLine(line)"
                   >
@@ -88,8 +88,8 @@ useHead({ title: 'سبد خرید | آریاشاپ' })
                 </div>
 
                 <div class="mt-2 flex items-center gap-2">
-                  <span class="text-sm font-bold text-ink-900">{{ price(line.unitPrice) }}</span>
-                  <span v-if="line.originalPrice > line.unitPrice" class="text-xs text-ink-400 line-through">
+                  <span class="text-sm font-bold text-content">{{ price(line.unitPrice) }}</span>
+                  <span v-if="line.originalPrice > line.unitPrice" class="text-xs text-subtle line-through">
                     {{ price(line.originalPrice) }}
                   </span>
                 </div>
@@ -101,15 +101,15 @@ useHead({ title: 'سبد خرید | آریاشاپ' })
                     :disabled="updatingId === line.productId"
                     @update:model-value="(value) => changeQuantity(line, value)"
                   />
-                  <span class="text-xs font-semibold text-ink-500">
+                  <span class="text-xs font-semibold text-dim">
                     جمع: {{ price(line.unitPrice * line.quantity) }}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center justify-between rounded-2xl bg-ink-100/70 px-4 py-3">
-              <NuxtLink to="/products" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-brand-700">
+            <div class="flex items-center justify-between rounded-2xl bg-muted/70 px-4 py-3">
+              <NuxtLink to="/products" class="inline-flex items-center gap-1.5 text-xs font-semibold text-dim hover:text-brand-700">
                 <AppIcon name="arrow-right" :size="15" />
                 ادامه خرید
               </NuxtLink>
@@ -120,28 +120,28 @@ useHead({ title: 'سبد خرید | آریاشاپ' })
           </div>
 
           <div class="card sticky top-32 p-5">
-            <h2 class="text-sm font-bold text-ink-900">خلاصه سفارش</h2>
+            <h2 class="text-sm font-bold text-content">خلاصه سفارش</h2>
 
             <dl class="mt-4 space-y-3 text-sm">
               <div class="flex items-center justify-between">
-                <dt class="text-ink-500">تعداد اقلام</dt>
-                <dd class="font-semibold text-ink-800">{{ cart.count.toLocaleString('fa-IR') }} عدد</dd>
+                <dt class="text-dim">تعداد اقلام</dt>
+                <dd class="font-semibold text-content">{{ cart.count.toLocaleString('fa-IR') }} عدد</dd>
               </div>
               <div class="flex items-center justify-between">
-                <dt class="text-ink-500">مبلغ کالاها</dt>
-                <dd class="font-semibold text-ink-800">{{ price(cart.originalTotal) }}</dd>
+                <dt class="text-dim">مبلغ کالاها</dt>
+                <dd class="font-semibold text-content">{{ price(cart.originalTotal) }}</dd>
               </div>
               <div v-if="cart.discount > 0" class="flex items-center justify-between">
-                <dt class="text-ink-500">تخفیف</dt>
+                <dt class="text-dim">تخفیف</dt>
                 <dd class="font-semibold text-emerald-600">{{ price(cart.discount) }}</dd>
               </div>
               <div class="flex items-center justify-between">
-                <dt class="text-ink-500">هزینه ارسال</dt>
+                <dt class="text-dim">هزینه ارسال</dt>
                 <dd class="font-semibold text-emerald-600">رایگان</dd>
               </div>
-              <div class="flex items-center justify-between border-t border-ink-100 pt-3">
-                <dt class="text-sm font-bold text-ink-900">مبلغ قابل پرداخت</dt>
-                <dd class="text-base font-black text-ink-900">{{ price(cart.subtotal) }}</dd>
+              <div class="flex items-center justify-between border-t border-line-soft pt-3">
+                <dt class="text-sm font-bold text-content">مبلغ قابل پرداخت</dt>
+                <dd class="text-base font-black text-content">{{ price(cart.subtotal) }}</dd>
               </div>
             </dl>
 
@@ -150,7 +150,7 @@ useHead({ title: 'سبد خرید | آریاشاپ' })
               <AppIcon name="arrow-left" :size="17" />
             </NuxtLink>
 
-            <p class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-ink-400">
+            <p class="mt-3 flex items-center justify-center gap-1.5 text-[11px] text-subtle">
               <AppIcon name="lock" :size="13" />
               پرداخت امن و اطلاعات محرمانه
             </p>

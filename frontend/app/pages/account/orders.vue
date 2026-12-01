@@ -24,8 +24,8 @@ useHead({ title: 'سفارش‌های من | آریاشاپ' })
   <div class="container-page py-8">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-black text-ink-900">سفارش‌های من</h1>
-        <p class="mt-1 text-sm text-ink-500">
+        <h1 class="text-2xl font-black text-content">سفارش‌های من</h1>
+        <p class="mt-1 text-sm text-dim">
           {{ auth.user.value?.fullName }} — پیگیری وضعیت سفارش‌ها و مشاهده‌ی جزئیات
         </p>
       </div>
@@ -46,16 +46,16 @@ useHead({ title: 'سفارش‌های من | آریاشاپ' })
           v-for="order in orders"
           :key="order.id"
           :to="`/order/${order.id}`"
-          class="card block p-5 transition hover:border-brand-200 hover:shadow-card"
+          class="card block p-5 transition hover:border-brand-500/40 hover:shadow-card"
         >
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-100 text-ink-500">
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-dim">
                 <AppIcon name="package" :size="20" />
               </span>
               <div>
-                <p class="text-sm font-bold text-ink-900">سفارش {{ order.orderNumber }}</p>
-                <p class="mt-1 text-[11px] text-ink-400">
+                <p class="text-sm font-bold text-content">سفارش {{ order.orderNumber }}</p>
+                <p class="mt-1 text-[11px] text-subtle">
                   {{ date(order.createdAt) }} · {{ order.itemCount.toLocaleString('fa-IR') }} قلم کالا
                 </p>
               </div>
@@ -63,8 +63,8 @@ useHead({ title: 'سفارش‌های من | آریاشاپ' })
 
             <div class="flex items-center gap-4">
               <StatusBadge :status="order.status" />
-              <span class="text-sm font-black text-ink-900">{{ price(order.totalAmount) }}</span>
-              <AppIcon name="chevron-left" :size="16" class="text-ink-300" />
+              <span class="text-sm font-black text-content">{{ price(order.totalAmount) }}</span>
+              <AppIcon name="chevron-left" :size="16" class="text-subtle" />
             </div>
           </div>
         </NuxtLink>

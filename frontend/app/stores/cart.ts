@@ -141,7 +141,6 @@ export const useCartStore = defineStore('cart', () => {
     if (import.meta.client) localStorage.removeItem(STORAGE_KEY)
   }
 
-  /** پس از ورود کاربر، سبد مهمان به سرور منتقل می‌شود */
   const syncAfterLogin = async () => {
     ready.value = false
     items.value = []

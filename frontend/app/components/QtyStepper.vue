@@ -23,20 +23,20 @@ const increase = () => {
 </script>
 
 <template>
-  <div class="inline-flex items-center rounded-xl border border-ink-200 bg-white">
+  <div class="inline-flex items-center rounded-xl border border-line bg-surface">
     <button
       type="button"
-      class="flex h-9 w-9 items-center justify-center rounded-s-xl text-ink-600 transition hover:bg-ink-50 disabled:opacity-40"
+      class="flex h-9 w-9 items-center justify-center rounded-s-xl text-dim transition hover:bg-muted disabled:opacity-40"
       :disabled="disabled || modelValue <= min"
       aria-label="کاهش تعداد"
       @click="decrease"
     >
       <AppIcon name="minus" :size="16" />
     </button>
-    <span class="w-10 text-center text-sm font-semibold text-ink-900">{{ modelValue.toLocaleString('fa-IR') }}</span>
+    <span class="w-10 text-center text-sm font-semibold text-content">{{ modelValue.toLocaleString('fa-IR') }}</span>
     <button
       type="button"
-      class="flex h-9 w-9 items-center justify-center rounded-e-xl text-ink-600 transition hover:bg-ink-50 disabled:opacity-40"
+      class="flex h-9 w-9 items-center justify-center rounded-e-xl text-dim transition hover:bg-muted disabled:opacity-40"
       :disabled="disabled || modelValue >= max"
       aria-label="افزایش تعداد"
       @click="increase"

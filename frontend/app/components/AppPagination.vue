@@ -34,12 +34,12 @@ const go = (value: number) => {
     </button>
 
     <template v-for="(item, index) in pages" :key="`${item}-${index}`">
-      <span v-if="item === '...'" class="px-1 text-sm text-ink-400">…</span>
+      <span v-if="item === '...'" class="px-1 text-sm text-subtle">…</span>
       <button
         v-else
         type="button"
         class="h-9 min-w-9 rounded-xl px-2 text-sm font-semibold transition"
-        :class="item === page ? 'bg-brand-600 text-white' : 'border border-ink-200 bg-white text-ink-600 hover:bg-ink-50'"
+        :class="item === page ? 'bg-brand-600 text-white' : 'border border-line bg-surface text-dim hover:bg-muted'"
         @click="go(Number(item))"
       >
         {{ Number(item).toLocaleString('fa-IR') }}

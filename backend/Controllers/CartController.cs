@@ -119,7 +119,6 @@ public class CartController : ControllerBase
         return Ok(new CartDto());
     }
 
-    /// <summary>ادغام سبد خرید مهمان (ذخیره‌شده در مرورگر) با سبد سرور پس از ورود.</summary>
     [HttpPost("merge")]
     public async Task<ActionResult<CartDto>> Merge([FromBody] MergeCartRequest request)
     {

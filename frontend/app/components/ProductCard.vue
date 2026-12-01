@@ -26,7 +26,7 @@ const addToCart = async () => {
 
 <template>
   <article class="group card flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-card">
-    <NuxtLink :to="`/products/${product.slug}`" class="relative block aspect-square overflow-hidden bg-ink-100">
+    <NuxtLink :to="`/products/${product.slug}`" class="relative block aspect-square overflow-hidden bg-muted">
       <ProductImage :image-url="product.imageUrl" :name="product.name" :category-slug="product.categorySlug" />
 
       <span
@@ -38,7 +38,7 @@ const addToCart = async () => {
 
       <span
         v-if="outOfStock"
-        class="absolute inset-0 flex items-center justify-center bg-white/70 text-sm font-bold text-ink-700 backdrop-blur-[2px]"
+        class="absolute inset-0 flex items-center justify-center bg-surface/70 text-sm font-bold text-soft backdrop-blur-[2px]"
       >
         ناموجود
       </span>
@@ -49,12 +49,12 @@ const addToCart = async () => {
 
       <NuxtLink
         :to="`/products/${product.slug}`"
-        class="mt-1 line-clamp-2 text-sm font-bold leading-6 text-ink-900 transition hover:text-brand-700"
+        class="mt-1 line-clamp-2 text-sm font-bold leading-6 text-content transition hover:text-brand-700"
       >
         {{ product.name }}
       </NuxtLink>
 
-      <p v-if="product.shortDescription" class="mt-1.5 line-clamp-1 text-xs text-ink-500">
+      <p v-if="product.shortDescription" class="mt-1.5 line-clamp-1 text-xs text-dim">
         {{ product.shortDescription }}
       </p>
 
@@ -63,7 +63,7 @@ const addToCart = async () => {
 
         <button
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition hover:bg-brand-600 hover:text-white disabled:opacity-40"
+          class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 transition hover:bg-brand-600 hover:text-white disabled:opacity-40"
           :disabled="outOfStock || adding"
           :aria-label="`افزودن ${product.name} به سبد خرید`"
           @click="addToCart"

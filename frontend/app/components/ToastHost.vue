@@ -2,9 +2,9 @@
 const { toasts, dismiss } = useToast()
 
 const styles = {
-  success: 'border-emerald-200 bg-white text-emerald-700',
-  error: 'border-rose-200 bg-white text-rose-700',
-  info: 'border-brand-200 bg-white text-brand-700'
+  success: 'border-emerald-500/30 bg-surface text-emerald-600',
+  error: 'border-rose-500/30 bg-surface text-rose-600',
+  info: 'border-brand-500/40 bg-surface text-brand-700'
 }
 
 const iconName = {
@@ -30,7 +30,7 @@ const iconName = {
       >
         <AppIcon :name="iconName[toast.type]" :size="18" />
         <p class="flex-1 text-sm font-medium">{{ toast.message }}</p>
-        <button type="button" class="text-ink-400 transition hover:text-ink-700" @click="dismiss(toast.id)">
+        <button type="button" class="text-subtle transition hover:text-soft" @click="dismiss(toast.id)">
           <AppIcon name="close" :size="15" />
         </button>
       </div>

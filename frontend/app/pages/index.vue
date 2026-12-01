@@ -7,7 +7,7 @@ const { price } = useFormat()
 const { data: featured } = await useFetch<Product[]>('/api/products/featured', {
   baseURL: config.public.apiBase,
   key: 'home-featured',
-  query: { take: 8 },
+  query: { take: 4 },
   default: () => []
 })
 
@@ -43,8 +43,7 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
 
 <template>
   <div class="container-page pt-6">
-    <!-- هیرو -->
-    <section class="relative overflow-hidden rounded-[2rem] bg-ink-900 px-6 py-12 text-white md:px-12 md:py-16">
+    <section class="relative overflow-hidden rounded-[2rem] bg-inverse px-6 py-12 text-white md:px-12 md:py-16">
       <div class="absolute -top-28 -start-20 h-72 w-72 rounded-full bg-brand-600/40 blur-3xl" />
       <div class="absolute -bottom-32 end-0 h-80 w-80 rounded-full bg-brand-400/20 blur-3xl" />
 
@@ -60,7 +59,7 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
             <span class="bg-linear-to-l from-brand-300 to-brand-500 bg-clip-text text-transparent">با تجربه‌ی خریدی ساده</span>
           </h1>
 
-          <p class="mt-4 max-w-lg text-sm leading-7 text-ink-300 md:text-base">
+          <p class="mt-4 max-w-lg text-sm leading-7 text-white/60 md:text-base">
             از هدفون و ساعت هوشمند تا لوازم جانبی موبایل؛ همه با ضمانت اصالت، قیمت شفاف و ارسال سریع.
             سبد خرید هوشمند، پیگیری سفارش و پشتیبانی واقعی.
           </p>
@@ -80,15 +79,15 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
 
           <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
             <div>
-              <dt class="text-[11px] text-ink-400">تنوع محصول</dt>
+              <dt class="text-[11px] text-white/45">تنوع محصول</dt>
               <dd class="mt-1 text-lg font-black">{{ (catalog?.totalCount ?? 0).toLocaleString('fa-IR') }} کالا</dd>
             </div>
             <div>
-              <dt class="text-[11px] text-ink-400">زمان ارسال</dt>
+              <dt class="text-[11px] text-white/45">زمان ارسال</dt>
               <dd class="mt-1 text-lg font-black">۲۴ ساعت</dd>
             </div>
             <div>
-              <dt class="text-[11px] text-ink-400">مهلت بازگشت</dt>
+              <dt class="text-[11px] text-white/45">مهلت بازگشت</dt>
               <dd class="mt-1 text-lg font-black">۷ روز</dd>
             </div>
           </dl>
@@ -96,7 +95,7 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
 
         <div class="hidden lg:block">
           <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur">
-            <p class="px-2 pb-3 text-[11px] font-bold text-ink-300">پرفروش‌های این هفته</p>
+            <p class="px-2 pb-3 text-[11px] font-bold text-white/45">پرفروش‌های این هفته</p>
 
             <div class="space-y-2">
               <NuxtLink
@@ -116,13 +115,13 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
               </NuxtLink>
             </div>
 
-            <div class="mt-3 flex items-center gap-2.5 rounded-2xl bg-white px-4 py-3 text-ink-900">
-              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+            <div class="mt-3 flex items-center gap-2.5 rounded-2xl bg-brand-600 px-4 py-3 text-white">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white">
                 <AppIcon name="check" :size="16" />
               </span>
               <div>
                 <p class="text-[11px] font-bold">ضمانت اصالت کالا</p>
-                <p class="text-[10px] text-ink-400">گارانتی معتبر شرکتی</p>
+                <p class="text-[10px] text-white/70">گارانتی معتبر شرکتی</p>
               </div>
             </div>
           </div>
@@ -130,7 +129,6 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
       </div>
     </section>
 
-    <!-- مزیت‌ها -->
     <section class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <div
         v-for="item in [
@@ -142,17 +140,16 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
         :key="item.title"
         class="card flex items-center gap-3 p-4"
       >
-        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600">
           <AppIcon :name="item.icon" :size="20" />
         </span>
         <div>
-          <p class="text-sm font-bold text-ink-900">{{ item.title }}</p>
-          <p class="mt-0.5 text-[11px] text-ink-500">{{ item.text }}</p>
+          <p class="text-sm font-bold text-content">{{ item.title }}</p>
+          <p class="mt-0.5 text-[11px] text-dim">{{ item.text }}</p>
         </div>
       </div>
     </section>
 
-    <!-- دسته‌بندی‌ها -->
     <section class="mt-14">
       <SectionHeading title="خرید بر اساس دسته‌بندی" subtitle="سریع‌تر به آنچه می‌خواهید برسید" link="/products" />
 
@@ -161,20 +158,19 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
           v-for="category in categories ?? []"
           :key="category.id"
           :to="`/products?category=${category.slug}`"
-          class="card group flex flex-col items-center gap-3 p-5 text-center transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-card"
+          class="card group flex flex-col items-center gap-3 p-5 text-center transition hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-card"
         >
-          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-ink-100 text-ink-600 transition group-hover:bg-brand-600 group-hover:text-white">
+          <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-dim transition group-hover:bg-brand-600 group-hover:text-white">
             <AppIcon :name="categoryIcons[category.slug] ?? 'package'" :size="22" />
           </span>
           <div>
-            <p class="text-sm font-bold text-ink-900">{{ category.name }}</p>
-            <p class="mt-0.5 text-[11px] text-ink-400">{{ category.productCount.toLocaleString('fa-IR') }} محصول</p>
+            <p class="text-sm font-bold text-content">{{ category.name }}</p>
+            <p class="mt-0.5 text-[11px] text-subtle">{{ category.productCount.toLocaleString('fa-IR') }} محصول</p>
           </div>
         </NuxtLink>
       </div>
     </section>
 
-    <!-- محصولات ویژه -->
     <section class="mt-14">
       <SectionHeading
         title="پیشنهادهای ویژه"
@@ -187,7 +183,6 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
       </div>
     </section>
 
-    <!-- بنر تخفیف -->
     <section class="mt-14 overflow-hidden rounded-[2rem] bg-linear-to-l from-brand-600 to-brand-800 p-8 text-white md:p-12">
       <div class="flex flex-wrap items-center justify-between gap-6">
         <div>
@@ -197,14 +192,13 @@ useHead({ title: 'آریاشاپ | فروشگاه آنلاین کالای دیج
             با کد تخفیف <span class="rounded-md bg-white/15 px-2 py-1 font-bold">ARIA20</span> روی خریدهای بالای سه میلیون تومان.
           </p>
         </div>
-        <NuxtLink to="/products" class="btn btn-lg bg-white text-brand-700 hover:bg-brand-50">
+        <NuxtLink to="/products" class="btn btn-lg bg-surface text-brand-700 hover:bg-brand-500/10">
           مشاهده تخفیف‌ها
           <AppIcon name="arrow-left" :size="18" />
         </NuxtLink>
       </div>
     </section>
 
-    <!-- جدیدترین‌ها -->
     <section class="mt-14">
       <SectionHeading title="جدیدترین محصولات" subtitle="تازه رسیده‌های این هفته" link="/products" />
 

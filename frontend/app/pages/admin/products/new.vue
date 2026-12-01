@@ -29,12 +29,12 @@ useHead({ title: 'محصول جدید | پنل مدیریت' })
 <template>
   <div>
     <div class="mb-6 flex items-center gap-3">
-      <NuxtLink to="/admin/products" class="rounded-lg p-2 text-ink-500 transition hover:bg-white hover:text-ink-900">
+      <NuxtLink to="/admin/products" class="rounded-lg p-2 text-dim transition hover:bg-surface hover:text-content">
         <AppIcon name="arrow-right" :size="18" />
       </NuxtLink>
       <div>
-        <h1 class="text-xl font-black text-ink-900">افزودن محصول</h1>
-        <p class="mt-1 text-xs text-ink-500">اطلاعات محصول جدید را تکمیل کنید</p>
+        <h1 class="text-xl font-black text-content">افزودن محصول</h1>
+        <p class="mt-1 text-xs text-dim">اطلاعات محصول جدید را تکمیل کنید</p>
       </div>
     </div>
 

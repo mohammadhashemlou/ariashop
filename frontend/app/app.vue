@@ -1,8 +1,16 @@
 <script setup lang="ts">
 const cart = useCartStore()
 const { token } = useAuth()
+const { isDark } = useTheme()
+
+useHead(() => ({
+  htmlAttrs: {
+    class: isDark.value ? 'dark' : undefined
+  }
+}))
 
 onMounted(() => {
+  document.documentElement.classList.toggle('dark', isDark.value)
   cart.init()
 })
 

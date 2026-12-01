@@ -71,8 +71,8 @@ useHead({ title: 'مدیریت محصولات | آریاشاپ' })
   <div>
     <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 class="text-xl font-black text-ink-900">محصولات</h1>
-        <p class="mt-1 text-xs text-ink-500">{{ number(data?.totalCount ?? 0) }} محصول ثبت شده است</p>
+        <h1 class="text-xl font-black text-content">محصولات</h1>
+        <p class="mt-1 text-xs text-dim">{{ number(data?.totalCount ?? 0) }} محصول ثبت شده است</p>
       </div>
 
       <NuxtLink to="/admin/products/new" class="btn btn-primary btn-sm">
@@ -83,7 +83,7 @@ useHead({ title: 'مدیریت محصولات | آریاشاپ' })
 
     <div class="card mb-4 flex flex-wrap items-center gap-2 p-3">
       <div class="relative min-w-56 flex-1">
-        <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-ink-400">
+        <span class="pointer-events-none absolute inset-y-0 start-3 flex items-center text-subtle">
           <AppIcon name="search" :size="16" />
         </span>
         <input v-model="searchInput" class="input h-10 ps-9 text-xs" placeholder="جستجوی نام محصول..." />
@@ -131,8 +131,8 @@ useHead({ title: 'مدیریت محصولات | آریاشاپ' })
                     <ProductImage :image-url="product.imageUrl" :name="product.name" :category-slug="product.categorySlug" />
                   </div>
                   <div class="min-w-0">
-                    <p class="line-clamp-1 text-xs font-bold text-ink-900">{{ product.name }}</p>
-                    <p class="text-[10px] text-ink-400">{{ product.slug }}</p>
+                    <p class="line-clamp-1 text-xs font-bold text-content">{{ product.name }}</p>
+                    <p class="text-[10px] text-subtle">{{ product.slug }}</p>
                   </div>
                 </div>
               </td>
@@ -146,7 +146,7 @@ useHead({ title: 'مدیریت محصولات | آریاشاپ' })
               <td>
                 <span
                   class="badge"
-                  :class="product.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-ink-100 text-ink-500'"
+                  :class="product.isActive ? 'bg-emerald-500/10 text-emerald-600' : 'bg-muted text-dim'"
                 >
                   {{ product.isActive ? 'فعال' : 'غیرفعال' }}
                 </span>
@@ -155,14 +155,14 @@ useHead({ title: 'مدیریت محصولات | آریاشاپ' })
                 <div class="flex items-center justify-end gap-1">
                   <NuxtLink
                     :to="`/admin/products/${product.id}/edit`"
-                    class="rounded-lg p-2 text-ink-500 transition hover:bg-brand-50 hover:text-brand-700"
+                    class="rounded-lg p-2 text-dim transition hover:bg-brand-500/10 hover:text-brand-700"
                     aria-label="ویرایش"
                   >
                     <AppIcon name="edit" :size="16" />
                   </NuxtLink>
                   <button
                     type="button"
-                    class="rounded-lg p-2 text-ink-500 transition hover:bg-rose-50 hover:text-rose-600"
+                    class="rounded-lg p-2 text-dim transition hover:bg-rose-500/10 hover:text-rose-600"
                     aria-label="حذف"
                     @click="deleteTarget = product"
                   >
@@ -181,13 +181,13 @@ useHead({ title: 'مدیریت محصولات | آریاشاپ' })
         </EmptyState>
       </div>
 
-      <div class="border-t border-ink-100 p-4">
+      <div class="border-t border-line-soft p-4">
         <AppPagination :page="data?.page ?? 1" :total-pages="data?.totalPages ?? 1" @update:page="(value) => (page = value)" />
       </div>
     </div>
 
     <BaseModal :open="Boolean(deleteTarget)" title="حذف محصول" size="sm" @close="deleteTarget = null">
-      <p class="text-sm leading-6 text-ink-600">
+      <p class="text-sm leading-6 text-dim">
         آیا از حذف «{{ deleteTarget?.name }}» مطمئن هستید؟ این عمل قابل بازگشت نیست.
       </p>
 

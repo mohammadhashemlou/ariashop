@@ -82,20 +82,20 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
 
 <template>
   <div class="container-page py-8">
-    <nav class="mb-5 flex items-center gap-2 text-xs text-ink-400">
+    <nav class="mb-5 flex items-center gap-2 text-xs text-subtle">
       <NuxtLink to="/" class="transition hover:text-brand-700">خانه</NuxtLink>
       <AppIcon name="chevron-left" :size="13" />
-      <span class="text-ink-700">فروشگاه</span>
+      <span class="text-soft">فروشگاه</span>
       <template v-if="activeCategory">
         <AppIcon name="chevron-left" :size="13" />
-        <span class="text-ink-700">{{ activeCategory.name }}</span>
+        <span class="text-soft">{{ activeCategory.name }}</span>
       </template>
     </nav>
 
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-black text-ink-900">{{ title }}</h1>
-        <p class="mt-1 text-sm text-ink-500">
+        <h1 class="text-2xl font-black text-content">{{ title }}</h1>
+        <p class="mt-1 text-sm text-dim">
           {{ (data?.totalCount ?? 0).toLocaleString('fa-IR') }} محصول یافت شد
         </p>
       </div>
@@ -116,29 +116,28 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
               مرتب‌سازی: {{ option.label }}
             </option>
           </select>
-          <AppIcon name="chevron-down" :size="14" class="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ink-400" />
+          <AppIcon name="chevron-down" :size="14" class="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-subtle" />
         </div>
       </div>
     </div>
 
     <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
-      <!-- فیلترها (دسکتاپ) -->
       <aside class="hidden lg:block">
         <div class="card sticky top-32 p-5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-ink-900">فیلترها</h2>
+            <h2 class="text-sm font-bold text-content">فیلترها</h2>
             <button v-if="hasFilters" type="button" class="text-[11px] font-semibold text-rose-600 hover:underline" @click="clearFilters">
               حذف همه
             </button>
           </div>
 
           <div class="mt-5">
-            <p class="mb-2 text-xs font-semibold text-ink-500">دسته‌بندی</p>
+            <p class="mb-2 text-xs font-semibold text-dim">دسته‌بندی</p>
             <div class="space-y-1">
               <button
                 type="button"
                 class="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs transition"
-                :class="!query.category ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-600 hover:bg-ink-50'"
+                :class="!query.category ? 'bg-brand-500/10 font-bold text-brand-700' : 'text-dim hover:bg-muted'"
                 @click="updateQuery({ category: undefined, page: undefined })"
               >
                 همه دسته‌ها
@@ -148,20 +147,20 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
                 :key="category.id"
                 type="button"
                 class="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-xs transition"
-                :class="query.category === category.slug ? 'bg-brand-50 font-bold text-brand-700' : 'text-ink-600 hover:bg-ink-50'"
+                :class="query.category === category.slug ? 'bg-brand-500/10 font-bold text-brand-700' : 'text-dim hover:bg-muted'"
                 @click="updateQuery({ category: category.slug, page: undefined })"
               >
                 <span>{{ category.name }}</span>
-                <span class="text-[10px] text-ink-400">{{ category.productCount.toLocaleString('fa-IR') }}</span>
+                <span class="text-[10px] text-subtle">{{ category.productCount.toLocaleString('fa-IR') }}</span>
               </button>
             </div>
           </div>
 
           <div class="mt-6">
-            <p class="mb-2 text-xs font-semibold text-ink-500">محدوده قیمت (تومان)</p>
+            <p class="mb-2 text-xs font-semibold text-dim">محدوده قیمت (تومان)</p>
             <div class="flex items-center gap-2">
               <input v-model="minPriceInput" type="number" placeholder="از" class="input h-9 px-2 text-xs" />
-              <span class="text-ink-300">—</span>
+              <span class="text-subtle">—</span>
               <input v-model="maxPriceInput" type="number" placeholder="تا" class="input h-9 px-2 text-xs" />
             </div>
             <button type="button" class="btn btn-outline btn-sm mt-2 w-full" @click="applyPrice">اعمال قیمت</button>
@@ -169,7 +168,7 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
 
           <div class="mt-6">
             <label class="flex cursor-pointer items-center justify-between">
-              <span class="text-xs font-semibold text-ink-600">فقط کالاهای موجود</span>
+              <span class="text-xs font-semibold text-dim">فقط کالاهای موجود</span>
               <input
                 type="checkbox"
                 class="h-4 w-4 accent-brand-600"
@@ -218,16 +217,15 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
       </div>
     </div>
 
-    <!-- فیلتر موبایل -->
     <BaseModal :open="filtersOpen" title="فیلترها" @close="filtersOpen = false">
       <div class="space-y-5">
         <div>
-          <p class="mb-2 text-xs font-semibold text-ink-500">دسته‌بندی</p>
+          <p class="mb-2 text-xs font-semibold text-dim">دسته‌بندی</p>
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
               class="rounded-full border px-3 py-1.5 text-xs transition"
-              :class="!query.category ? 'border-brand-600 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 text-ink-600'"
+              :class="!query.category ? 'border-brand-600 bg-brand-500/10 font-bold text-brand-700' : 'border-line text-dim'"
               @click="updateQuery({ category: undefined, page: undefined })"
             >
               همه
@@ -237,7 +235,7 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
               :key="category.id"
               type="button"
               class="rounded-full border px-3 py-1.5 text-xs transition"
-              :class="query.category === category.slug ? 'border-brand-600 bg-brand-50 font-bold text-brand-700' : 'border-ink-200 text-ink-600'"
+              :class="query.category === category.slug ? 'border-brand-600 bg-brand-500/10 font-bold text-brand-700' : 'border-line text-dim'"
               @click="updateQuery({ category: category.slug, page: undefined })"
             >
               {{ category.name }}
@@ -246,15 +244,15 @@ useHead({ title: computed(() => `${title.value} | آریاشاپ`) })
         </div>
 
         <div>
-          <p class="mb-2 text-xs font-semibold text-ink-500">محدوده قیمت (تومان)</p>
+          <p class="mb-2 text-xs font-semibold text-dim">محدوده قیمت (تومان)</p>
           <div class="flex items-center gap-2">
             <input v-model="minPriceInput" type="number" placeholder="از" class="input" />
             <input v-model="maxPriceInput" type="number" placeholder="تا" class="input" />
           </div>
         </div>
 
-        <label class="flex cursor-pointer items-center justify-between rounded-xl bg-ink-50 p-3">
-          <span class="text-sm text-ink-700">فقط کالاهای موجود</span>
+        <label class="flex cursor-pointer items-center justify-between rounded-xl bg-muted p-3">
+          <span class="text-sm text-soft">فقط کالاهای موجود</span>
           <input
             type="checkbox"
             class="h-4 w-4 accent-brand-600"

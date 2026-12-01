@@ -49,12 +49,12 @@ useHead({ title: 'ویرایش محصول | پنل مدیریت' })
 <template>
   <div>
     <div class="mb-6 flex items-center gap-3">
-      <NuxtLink to="/admin/products" class="rounded-lg p-2 text-ink-500 transition hover:bg-white hover:text-ink-900">
+      <NuxtLink to="/admin/products" class="rounded-lg p-2 text-dim transition hover:bg-surface hover:text-content">
         <AppIcon name="arrow-right" :size="18" />
       </NuxtLink>
       <div>
-        <h1 class="text-xl font-black text-ink-900">ویرایش محصول</h1>
-        <p class="mt-1 text-xs text-ink-500">{{ product?.name ?? 'در حال بارگذاری...' }}</p>
+        <h1 class="text-xl font-black text-content">ویرایش محصول</h1>
+        <p class="mt-1 text-xs text-dim">{{ product?.name ?? 'در حال بارگذاری...' }}</p>
       </div>
     </div>
 

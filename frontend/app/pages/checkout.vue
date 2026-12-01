@@ -73,8 +73,8 @@ useHead({ title: 'ثبت سفارش | آریاشاپ' })
 
 <template>
   <div class="container-page py-8">
-    <h1 class="text-2xl font-black text-ink-900">تکمیل سفارش</h1>
-    <p class="mt-1 text-sm text-ink-500">اطلاعات ارسال را وارد کنید تا سفارش شما ثبت شود.</p>
+    <h1 class="text-2xl font-black text-content">تکمیل سفارش</h1>
+    <p class="mt-1 text-sm text-dim">اطلاعات ارسال را وارد کنید تا سفارش شما ثبت شود.</p>
 
     <ClientOnly>
       <div v-if="cart.ready && cart.isEmpty" class="mt-8">
@@ -86,7 +86,7 @@ useHead({ title: 'ثبت سفارش | آریاشاپ' })
       <form v-else class="mt-8 grid items-start gap-6 lg:grid-cols-[1fr_360px]" @submit.prevent="submit">
         <div class="space-y-4">
           <div class="card p-6">
-            <h2 class="flex items-center gap-2 text-sm font-bold text-ink-900">
+            <h2 class="flex items-center gap-2 text-sm font-bold text-content">
               <AppIcon name="map-pin" :size="17" class="text-brand-600" />
               اطلاعات گیرنده
             </h2>
@@ -111,7 +111,7 @@ useHead({ title: 'ثبت سفارش | آریاشاپ' })
               </div>
 
               <div>
-                <label class="label" for="postalCode">کد پستی <span class="text-ink-400">(اختیاری)</span></label>
+                <label class="label" for="postalCode">کد پستی <span class="text-subtle">(اختیاری)</span></label>
                 <input id="postalCode" v-model="form.postalCode" class="input" inputmode="numeric" placeholder="1968712345" />
               </div>
 
@@ -122,37 +122,37 @@ useHead({ title: 'ثبت سفارش | آریاشاپ' })
               </div>
 
               <div class="sm:col-span-2">
-                <label class="label" for="note">توضیحات سفارش <span class="text-ink-400">(اختیاری)</span></label>
+                <label class="label" for="note">توضیحات سفارش <span class="text-subtle">(اختیاری)</span></label>
                 <textarea id="note" v-model="form.note" rows="2" class="input resize-none" placeholder="مثلاً بعد از ساعت ۱۷ تماس بگیرید" />
               </div>
             </div>
           </div>
 
           <div class="card p-6">
-            <h2 class="flex items-center gap-2 text-sm font-bold text-ink-900">
+            <h2 class="flex items-center gap-2 text-sm font-bold text-content">
               <AppIcon name="credit-card" :size="17" class="text-brand-600" />
               روش پرداخت
             </h2>
 
-            <div class="mt-4 rounded-xl border-2 border-brand-500 bg-brand-50/60 p-4">
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-bold text-brand-800">پرداخت آزمایشی (نمونه‌کار)</span>
+            <div class="mt-4 rounded-xl border-2 border-brand-500 bg-muted p-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-sm font-bold text-content">پرداخت در محل (هنگام تحویل)</span>
                 <span class="badge bg-brand-600 text-white">انتخاب‌شده</span>
               </div>
-              <p class="mt-2 text-[11px] leading-5 text-brand-700/80">
-                در این نسخه درگاه پرداخت واقعی متصل نیست؛ سفارش با وضعیت «در انتظار پرداخت» ثبت می‌شود و
-                مدیر می‌تواند وضعیت آن را تغییر دهد.
+              <p class="mt-2 text-[11px] leading-5 text-dim">
+                مبلغ سفارش هنگام تحویل کالا توسط پیک دریافت می‌شود. پس از تأیید سفارش، همکاران ما برای
+                هماهنگی زمان ارسال با شما تماس می‌گیرند.
               </p>
             </div>
           </div>
 
-          <p v-if="errorMessage" class="rounded-xl bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
+          <p v-if="errorMessage" class="rounded-xl bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-600">
             {{ errorMessage }}
           </p>
         </div>
 
         <div class="card sticky top-32 p-5">
-          <h2 class="text-sm font-bold text-ink-900">سفارش شما</h2>
+          <h2 class="text-sm font-bold text-content">سفارش شما</h2>
 
           <ul class="mt-4 max-h-64 space-y-3 overflow-y-auto pe-1">
             <li v-for="line in cart.items" :key="line.productId" class="flex items-center gap-3">
@@ -160,29 +160,29 @@ useHead({ title: 'ثبت سفارش | آریاشاپ' })
                 <ProductImage :image-url="line.imageUrl" :name="line.name" />
               </div>
               <div class="min-w-0 flex-1">
-                <p class="line-clamp-1 text-xs font-semibold text-ink-800">{{ line.name }}</p>
-                <p class="text-[11px] text-ink-400">{{ line.quantity.toLocaleString('fa-IR') }} عدد</p>
+                <p class="line-clamp-1 text-xs font-semibold text-content">{{ line.name }}</p>
+                <p class="text-[11px] text-subtle">{{ line.quantity.toLocaleString('fa-IR') }} عدد</p>
               </div>
-              <span class="text-[11px] font-bold text-ink-700">{{ price(line.unitPrice * line.quantity) }}</span>
+              <span class="text-[11px] font-bold text-soft">{{ price(line.unitPrice * line.quantity) }}</span>
             </li>
           </ul>
 
-          <dl class="mt-4 space-y-2.5 border-t border-ink-100 pt-4 text-sm">
+          <dl class="mt-4 space-y-2.5 border-t border-line-soft pt-4 text-sm">
             <div class="flex items-center justify-between">
-              <dt class="text-ink-500">مبلغ کالاها</dt>
-              <dd class="font-semibold text-ink-800">{{ price(cart.originalTotal) }}</dd>
+              <dt class="text-dim">مبلغ کالاها</dt>
+              <dd class="font-semibold text-content">{{ price(cart.originalTotal) }}</dd>
             </div>
             <div v-if="cart.discount > 0" class="flex items-center justify-between">
-              <dt class="text-ink-500">تخفیف</dt>
+              <dt class="text-dim">تخفیف</dt>
               <dd class="font-semibold text-emerald-600">{{ price(cart.discount) }}</dd>
             </div>
             <div class="flex items-center justify-between">
-              <dt class="text-ink-500">ارسال</dt>
+              <dt class="text-dim">ارسال</dt>
               <dd class="font-semibold text-emerald-600">رایگان</dd>
             </div>
-            <div class="flex items-center justify-between border-t border-ink-100 pt-3">
-              <dt class="text-sm font-bold text-ink-900">قابل پرداخت</dt>
-              <dd class="text-base font-black text-ink-900">{{ price(cart.subtotal) }}</dd>
+            <div class="flex items-center justify-between border-t border-line-soft pt-3">
+              <dt class="text-sm font-bold text-content">قابل پرداخت</dt>
+              <dd class="text-base font-black text-content">{{ price(cart.subtotal) }}</dd>
             </div>
           </dl>
 

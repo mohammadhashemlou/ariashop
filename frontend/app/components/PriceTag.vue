@@ -23,13 +23,13 @@ const sizeClass = computed(() => ({
 <template>
   <div :class="['flex flex-col gap-1', align === 'end' ? 'items-end' : align === 'center' ? 'items-center' : 'items-start']">
     <div class="flex items-center gap-2">
-      <span v-if="hasDiscount" class="rounded-md bg-rose-50 px-1.5 py-0.5 text-xs font-bold text-rose-600">
+      <span v-if="hasDiscount" class="rounded-md bg-rose-500/10 px-1.5 py-0.5 text-xs font-bold text-rose-600">
         {{ Math.round(((price - (discountPrice ?? price)) / price) * 100).toLocaleString('fa-IR') }}٪
       </span>
-      <span class="font-extrabold text-ink-900" :class="sizeClass">
+      <span class="font-extrabold text-content" :class="sizeClass">
         {{ formatPrice(discountPrice ?? price) }}
       </span>
     </div>
-    <span v-if="hasDiscount" class="text-xs text-ink-400 line-through">{{ formatPrice(price) }}</span>
+    <span v-if="hasDiscount" class="text-xs text-subtle line-through">{{ formatPrice(price) }}</span>
   </div>
 </template>

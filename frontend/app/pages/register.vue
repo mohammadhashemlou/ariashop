@@ -35,11 +35,11 @@ useHead({ title: 'ثبت‌نام | آریاشاپ' })
     <div class="w-full max-w-md">
       <div class="card p-7">
         <div class="text-center">
-          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
+          <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600">
             <AppIcon name="user" :size="22" />
           </span>
-          <h1 class="mt-4 text-xl font-black text-ink-900">ساخت حساب کاربری</h1>
-          <p class="mt-1.5 text-xs text-ink-500">در چند ثانیه ثبت‌نام کنید و خرید را شروع کنید.</p>
+          <h1 class="mt-4 text-xl font-black text-content">ساخت حساب کاربری</h1>
+          <p class="mt-1.5 text-xs text-dim">در چند ثانیه ثبت‌نام کنید و خرید را شروع کنید.</p>
         </div>
 
         <form class="mt-6 space-y-4" @submit.prevent="submit">
@@ -54,7 +54,7 @@ useHead({ title: 'ثبت‌نام | آریاشاپ' })
           </div>
 
           <div>
-            <label class="label" for="phone">شماره موبایل <span class="text-ink-400">(اختیاری)</span></label>
+            <label class="label" for="phone">شماره موبایل <span class="text-subtle">(اختیاری)</span></label>
             <input id="phone" v-model="form.phoneNumber" class="input" inputmode="numeric" placeholder="09121234567" />
           </div>
 
@@ -71,7 +71,7 @@ useHead({ title: 'ثبت‌نام | آریاشاپ' })
             />
           </div>
 
-          <p v-if="errorMessage" class="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+          <p v-if="errorMessage" class="rounded-xl bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-600">
             {{ errorMessage }}
           </p>
 
@@ -81,7 +81,7 @@ useHead({ title: 'ثبت‌نام | آریاشاپ' })
           </button>
         </form>
 
-        <p class="mt-5 text-center text-xs text-ink-500">
+        <p class="mt-5 text-center text-xs text-dim">
           قبلاً ثبت‌نام کرده‌اید؟
           <NuxtLink to="/login" class="font-bold text-brand-600 hover:underline">وارد شوید</NuxtLink>
         </p>

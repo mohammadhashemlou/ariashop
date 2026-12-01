@@ -13,14 +13,14 @@ const isActive = (link: { to: string; exact?: boolean }) =>
 </script>
 
 <template>
-  <aside class="hidden w-64 shrink-0 flex-col border-e border-ink-200 bg-white lg:flex">
-    <div class="flex h-16 items-center gap-2.5 border-b border-ink-100 px-5">
+  <aside class="hidden w-64 shrink-0 flex-col border-e border-line bg-surface lg:flex">
+    <div class="flex h-16 items-center gap-2.5 border-b border-line-soft px-5">
       <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-linear-to-br from-brand-500 to-brand-700 text-base font-black text-white">
         آ
       </span>
       <div class="leading-tight">
-        <p class="text-sm font-black text-ink-900">آریاشاپ</p>
-        <p class="text-[10px] text-ink-400">پنل مدیریت</p>
+        <p class="text-sm font-black text-content">آریاشاپ</p>
+        <p class="text-[10px] text-subtle">پنل مدیریت</p>
       </div>
     </div>
 
@@ -30,7 +30,7 @@ const isActive = (link: { to: string; exact?: boolean }) =>
         :key="link.to"
         :to="link.to"
         class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition"
-        :class="isActive(link) ? 'bg-brand-50 text-brand-700' : 'text-ink-600 hover:bg-ink-50 hover:text-ink-900'"
+        :class="isActive(link) ? 'bg-brand-500/10 text-brand-700' : 'text-dim hover:bg-muted hover:text-content'"
       >
         <AppIcon :name="link.icon" :size="18" />
         {{ link.label }}
@@ -39,10 +39,13 @@ const isActive = (link: { to: string; exact?: boolean }) =>
 
     <div class="p-3">
       <div class="rounded-2xl bg-linear-to-br from-brand-600 to-brand-800 p-4 text-white">
-        <p class="text-xs font-bold">نسخه‌ی نمونه‌کار</p>
+        <p class="text-xs font-bold">پشتیبانی آریاشاپ</p>
         <p class="mt-1 text-[11px] leading-5 text-brand-100">
-          Nuxt 4 + ASP.NET Core 8 — پرداخت واقعی در این نسخه فعال نیست.
+          در صورت بروز مشکل در پنل، با تیم فنی در تماس باشید.
         </p>
+        <a href="mailto:m.g.hashemlou@gmail.com" class="mt-2 inline-block text-[11px] font-semibold text-white underline">
+          m.g.hashemlou@gmail.com
+        </a>
       </div>
     </div>
   </aside>

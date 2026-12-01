@@ -190,14 +190,14 @@ public class DbInitializer
         await _db.Products.AddRangeAsync(products);
         await _db.SaveChangesAsync();
 
-        await SeedDemoOrdersAsync(customer, products);
+        await SeedSampleOrdersAsync(customer, products);
 
         _logger.LogInformation("داده‌های اولیه با موفقیت ایجاد شد.");
     }
 
-    private async Task SeedDemoOrdersAsync(User customer, List<Product> products)
+    private async Task SeedSampleOrdersAsync(User customer, List<Product> products)
     {
-        var demoOrders = new List<(OrderStatus Status, int DaysAgo, int[] ProductIndexes)>
+        var sampleOrders = new List<(OrderStatus Status, int DaysAgo, int[] ProductIndexes)>
         {
             (OrderStatus.Delivered, 5, new[] { 0, 6 }),
             (OrderStatus.Shipped, 3, new[] { 3 }),
@@ -208,7 +208,7 @@ public class DbInitializer
 
         var index = 1000;
 
-        foreach (var (status, daysAgo, indexes) in demoOrders)
+        foreach (var (status, daysAgo, indexes) in sampleOrders)
         {
             var created = DateTime.UtcNow.AddDays(-daysAgo).AddHours(-index % 7);
             var order = new Order
